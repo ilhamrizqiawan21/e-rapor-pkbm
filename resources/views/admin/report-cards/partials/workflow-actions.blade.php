@@ -22,7 +22,7 @@
             </div>
             <p class="mt-2 text-sm text-slate-600">Setelah checklist wajib lengkap, pratinjau dan cetak dokumen final dari bagian ini.</p>
         </div>
-        @if (app('router')->has('admin.audit-logs.index'))
+        @if (app('router')->has('admin.audit-logs.index') && $workflowUser?->can('viewAny', \App\Models\AuditLog::class))
             <x-button href="{{ route('admin.audit-logs.index', ['entity_type' => 'report_card', 'entity_id' => $reportCard->id]) }}" size="sm" variant="secondary" icon="audit">Lihat histori audit</x-button>
         @endif
     </div>

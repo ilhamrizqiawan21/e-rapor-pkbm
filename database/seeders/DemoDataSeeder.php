@@ -90,7 +90,7 @@ class DemoDataSeeder extends Seeder
                 $activeAssignments,
                 $subjects,
                 $users,
-                ['DRAFT', 'SUBMITTED', 'IN_REVIEW', 'NEEDS_REVISION', 'APPROVED', 'LOCKED'],
+                ['DRAFT', 'DRAFT', 'DRAFT', 'NEEDS_REVISION', 'DRAFT', 'LOCKED'],
                 Carbon::create(2026, 10, 27),
             );
 

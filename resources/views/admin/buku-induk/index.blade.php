@@ -146,7 +146,7 @@
 
                 @if ($students->hasPages())
                     <div class="border-t border-slate-100 p-4">
-                        {{ $students->links() }}
+                        <x-pagination :paginator="$students" />
                     </div>
                 @endif
             @endif

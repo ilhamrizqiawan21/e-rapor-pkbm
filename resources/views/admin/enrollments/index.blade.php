@@ -3,7 +3,9 @@
 @section('content')
     <div class="mx-auto max-w-6xl">
         <x-page-header eyebrow="Penempatan siswa" title="{{ $academicClass->name }}" description="{{ $academicClass->program->name }} · {{ $academicClass->level->name }} · {{ $academicClass->academicYear->name }}" back-href="{{ route('admin.academic-classes.show', $academicClass) }}" back-text="Kembali ke detail kelas">
-            <x-button href="{{ route('admin.academic-classes.enrollments.create', $academicClass) }}" icon="add">Tambah siswa</x-button>
+            @if ($academicClass->academicYear->status !== \App\Enums\AcademicYearStatus::Closed && auth()->user()->can('create', \App\Models\Enrollment::class))
+                <x-button href="{{ route('admin.academic-classes.enrollments.create', $academicClass) }}" icon="add">Tambah siswa</x-button>
+            @endif
         </x-page-header>
         @if (session('status'))<div class="mb-5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">{{ session('status') }}</div>@endif
         <div class="mb-4 flex flex-wrap gap-2 text-sm"><a class="rounded-lg px-3 py-2 {{ $statusFilter === '' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700' }}" href="{{ route('admin.academic-classes.enrollments.index', $academicClass) }}">Semua</a>@foreach (['ACTIVE' => 'Aktif', 'WITHDRAWN' => 'Dikeluarkan', 'TRANSFERRED' => 'Dipindahkan', 'COMPLETED' => 'Selesai tahun pelajaran', 'GRADUATED' => 'Lulus paket'] as $value => $label)<a class="rounded-lg px-3 py-2 {{ $statusFilter === $value ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700' }}" href="{{ route('admin.academic-classes.enrollments.index', [$academicClass, 'status' => $value]) }}">{{ $label }}</a>@endforeach</div>

@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@php($canUpdate = auth()->user()->can('manageCompleteness', $reportCard))
+
 @section('content')
     <div class="mx-auto max-w-5xl space-y-6">
         <x-page-header eyebrow="Identitas rapor" title="Identitas dan nomor dokumen" description="Periksa identitas peserta didik, periode belajar, dan nomor dokumen sebelum rapor diproses." back-href="{{ route('admin.report-cards.index') }}" back-text="Kembali ke daftar rapor" />
@@ -40,12 +42,12 @@
             <div class="max-w-xl">
                 <label for="document_number" class="block text-sm font-semibold text-slate-800">Nomor dokumen rapor</label>
                 <p class="mt-1 text-xs text-slate-500">Ketik manual. Gunakan huruf, angka, spasi, titik, garis miring, garis bawah, atau tanda hubung.</p>
-                <input id="document_number" name="document_number" value="{{ old('document_number', $context['document_number']) }}" @disabled($context['is_locked']) class="mt-3 block w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-brand-500 focus:ring-brand-500 disabled:bg-slate-100" maxlength="100">
+                <input id="document_number" name="document_number" value="{{ old('document_number', $context['document_number']) }}" @disabled($context['is_locked'] || ! $canUpdate) class="mt-3 block w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-brand-500 focus:ring-brand-500 disabled:bg-slate-100" maxlength="100">
                 @error('document_number')<p class="mt-1 text-sm text-rose-700" role="alert">{{ $message }}</p>@enderror
             </div>
-            @unless ($context['is_locked'])
+            @if (! $context['is_locked'] && $canUpdate)
                 <div class="mt-5 flex justify-end border-t border-slate-100 pt-5"><x-button type="submit" icon="save">Simpan nomor dokumen</x-button></div>
-            @endunless
+            @endif
         </form>
     </div>
 @endsection

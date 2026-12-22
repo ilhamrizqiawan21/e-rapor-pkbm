@@ -72,7 +72,7 @@
                                 $componentHref = match ($component['key']) {
                                     'document_number' => route('admin.report-cards.identity.edit', $reportCard),
                                     'attitude_spiritual', 'attitude_social', 'attendance' => route('admin.report-cards.assessments.show', $reportCard),
-                                    'grades' => route('admin.grade-monitoring.index', [
+                                    'grades' => route(auth()->user()->hasAnyRole(['ADMIN', 'KEPSEK']) ? 'admin.grade-monitoring.index' : 'admin.grade-entry.index', [
                                         'academic_year_id' => $reportCard->semester?->academic_year_id,
                                         'semester_id' => $reportCard->semester_id,
                                         'class_id' => $academicClass?->id,

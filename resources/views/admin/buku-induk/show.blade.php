@@ -17,9 +17,11 @@
             back-text="Kembali ke Buku Induk"
         >
             <div class="flex flex-wrap items-center gap-2">
-                <x-button href="{{ route('admin.students.edit', $student) }}" variant="secondary" icon="edit">
-                    Edit Biodata
-                </x-button>
+                @can('update', $student)
+                    <x-button href="{{ route('admin.students.edit', $student) }}" variant="secondary" icon="edit">
+                        Edit Biodata
+                    </x-button>
+                @endcan
                 <x-button href="{{ route('admin.buku-induk.sheet-print', $student) }}" variant="secondary" icon="printer" target="_blank">
                     Print Langsung
                 </x-button>
