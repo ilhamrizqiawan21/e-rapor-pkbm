@@ -33,7 +33,7 @@ test.describe('03 institution administration browser flows', () => {
 
         await expect(page).toHaveURL(/\/admin\/institutions\/\d+\/preview$/);
         await expect(page.getByRole('heading', { name: 'Pratinjau identitas rapor' })).toBeVisible();
-        await expect(page.getByText('PKBM Contoh')).toBeVisible();
+        await expect(page.getByRole('heading', { name: 'PKBM Contoh' })).toBeVisible();
         await expect(page.getByText('Area isi nilai, KKM, predikat, deskripsi, sikap, dan absensi')).toBeVisible();
     });
 });

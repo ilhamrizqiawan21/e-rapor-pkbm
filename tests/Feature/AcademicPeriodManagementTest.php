@@ -79,7 +79,7 @@ class AcademicPeriodManagementTest extends TestCase
             ->get(route('admin.academic-years.index'))
             ->assertOk()
             ->assertSee('2026/2027 · Semester Ganjil')
-            ->assertSee('Siap digunakan');
+            ->assertSeeInOrder(['Periode aktif', '2026/2027 · Semester Ganjil']);
     }
 
     public function test_period_name_is_unique_per_institution_and_dates_are_ordered(): void

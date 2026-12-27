@@ -7,6 +7,7 @@
     <link rel="icon" href="{{ $brandingLogoUrl ?: asset('favicon.svg') }}">
     <link rel="apple-touch-icon" href="{{ $brandingLogoUrl ?: asset('favicon.svg') }}">
     @include('layouts.partials.font-head')
+    @stack('guest-head')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 @php
@@ -22,16 +23,25 @@
         return filled($message) ? ['type' => $flash['type'], 'title' => $flash['title'], 'message' => $message] : null;
     })->filter()->values()->all();
 @endphp
-<body class="min-h-screen bg-slate-50 font-sans text-slate-900 antialiased">
-    <main class="flex min-h-screen items-center justify-center px-4 py-10 sm:px-6">
-        <div class="w-full max-w-md">
-            <div class="mb-8 text-center">
-                <x-brand-mark :institution="$brandingInstitution" :logo-url="$brandingLogoUrl" size="xl" class="mx-auto" />
-                <p class="mt-4 text-xs font-semibold uppercase tracking-[0.22em] text-accent-700">{{ $brandingInstitution?->name ?: 'PKBM' }}</p>
-                <h1 class="mt-3 text-3xl font-semibold tracking-tight text-brand-950">E-Rapor</h1>
-                <p class="mt-2 text-sm text-slate-500">Pengelolaan rapor Peserta Didik PKBM</p>
+<body class="bg-paper font-sans text-ink antialiased">
+    <main class="min-h-screen lg:grid lg:grid-cols-[42.36%_1fr]">
+        <header class="book-cover">
+            <div class="wordmark lg:hidden @yield('cover-title-font')">E-Rapor <small>PKBM</small></div>
+            <div class="flex items-center gap-3 border-t-4 border-double border-accent-200 pt-5 font-serif text-2xl lg:border-0 lg:pt-0 lg:font-sans lg:text-sm lg:font-semibold lg:tracking-widest lg:uppercase">
+                @if ($brandingLogoUrl)
+                    <x-brand-mark :institution="$brandingInstitution" :logo-url="$brandingLogoUrl" size="md" />
+                @else
+                    <x-nav-icon name="buku-induk" class="hidden text-accent-200 lg:block" />
+                @endif
+                <span class="wrap-anywhere">{{ $brandingInstitution?->name ?: 'PKBM' }}</span>
             </div>
-
+            <div class="hidden border-y-[7px] border-double border-accent-200 py-10 font-serif lg:block">
+                <h1 class="text-[7.2vw] leading-none @yield('cover-title-font', 'font-bold')">E-Rapor</h1>
+                <p class="mt-6 text-[2.2vw] text-accent-200">Pendidikan Kesetaraan</p>
+            </div>
+            <p class="hidden lg:block">Paket A　 /　 Paket B　 /　 Paket C</p>
+        </header>
+        <div class="mx-auto w-full max-w-[456px] self-center px-6 py-12">
             @if ($errors->any())
                 <div class="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800" role="alert" tabindex="-1">
                     <p class="font-semibold">Periksa kembali data yang diisi.</p>
@@ -45,7 +55,6 @@
 
             @yield('content')
 
-            <p class="mt-6 text-center text-xs text-slate-500">{{ config('app.name') }}</p>
         </div>
     </main>
     <x-toast :messages="$flashToasts" />

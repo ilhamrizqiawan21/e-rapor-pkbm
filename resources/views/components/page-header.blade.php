@@ -16,9 +16,9 @@
             </a>
         @endif
         @if ($eyebrow)
-            <p class="{{ $backHref ? 'mt-5' : '' }} text-xs font-bold uppercase tracking-[0.22em] text-accent-700">{{ $eyebrow }}</p>
+            <p class="{{ $backHref ? 'mt-5' : '' }} text-xs font-semibold text-accent-700">{{ $eyebrow }}</p>
         @endif
-        <h1 class="mt-3 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">{{ $title }}</h1>
+        <h1 class="mt-3 font-serif text-3xl font-bold text-brand-900 sm:text-4xl">{{ $title }}</h1>
         @if ($description)
             <p class="mt-3 text-sm leading-6 text-slate-600">{{ $description }}</p>
         @endif

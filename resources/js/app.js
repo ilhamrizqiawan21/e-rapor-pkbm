@@ -9,12 +9,12 @@ const focusableSelector = [
     '[tabindex]:not([tabindex="-1"])',
 ].join(',');
 
-window.mobileNavigation = () => ({
+window.mobileNavigation = (onDashboard = false) => ({
     mobileSidebarOpen: false,
     menuTrigger: null,
     sidebarCollapsed: false,
     navGroups: {
-        foundation: true,
+        foundation: !onDashboard,
         assessment: true,
         reports: true,
     },
@@ -44,7 +44,17 @@ window.mobileNavigation = () => ({
         this.sidebarCollapsed = !this.sidebarCollapsed;
     },
 
+    isGroupOpen(group) {
+        return this.navGroups[group] && (this.mobileSidebarOpen || !this.sidebarCollapsed);
+    },
+
     toggleNavGroup(group) {
+        if (!this.mobileSidebarOpen && this.sidebarCollapsed) {
+            this.sidebarCollapsed = false;
+            this.navGroups[group] = true;
+            return;
+        }
+
         this.navGroups[group] = !this.navGroups[group];
     },
 

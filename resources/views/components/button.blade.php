@@ -12,19 +12,19 @@
     $baseClasses = 'inline-flex min-h-10 items-center justify-center gap-2 rounded-lg font-medium transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 select-none active:scale-[0.98]';
 
     $variants = [
-        'primary' => 'bg-brand-900 text-white hover:bg-brand-950 focus-visible:ring-brand-700 shadow-xs active:bg-brand-950',
+        'primary' => 'bg-accent-700 text-white hover:bg-accent-800 focus-visible:ring-accent-700 active:bg-accent-900',
         'secondary' => 'bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 focus-visible:ring-brand-500 shadow-xs active:bg-slate-100',
-        'detail' => 'border border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-100 focus-visible:ring-blue-500 shadow-xs active:bg-blue-200',
-        'accent' => 'bg-accent-600 text-white hover:bg-accent-700 focus-visible:ring-accent-500 shadow-xs active:bg-accent-800',
-        'success' => 'bg-emerald-600 text-white hover:bg-emerald-700 focus-visible:ring-emerald-500 shadow-xs active:bg-emerald-800',
+        'detail' => 'border border-brand-200 bg-white text-accent-700 hover:bg-accent-50 focus-visible:ring-accent-700',
+        'accent' => 'bg-accent-700 text-white hover:bg-accent-800 focus-visible:ring-accent-700 active:bg-accent-900',
+        'success' => 'bg-accent-700 text-white hover:bg-accent-800 focus-visible:ring-accent-700 active:bg-accent-900',
         'danger' => 'bg-rose-600 text-white hover:bg-rose-700 focus-visible:ring-rose-500 shadow-xs active:bg-rose-800',
         'warning' => 'bg-amber-600 text-white hover:bg-amber-700 focus-visible:ring-amber-500 shadow-xs active:bg-amber-800',
         'ghost' => 'text-slate-700 hover:bg-slate-100 hover:text-slate-900 focus-visible:ring-slate-400 active:bg-slate-200',
-        'identity' => 'border border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-100 focus-visible:ring-blue-500 shadow-xs active:bg-blue-200',
-        'grades' => 'border border-violet-200 bg-violet-50 text-violet-700 hover:bg-violet-100 focus-visible:ring-violet-500 shadow-xs active:bg-violet-200',
-        'pdf' => 'border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 focus-visible:ring-rose-500 shadow-xs active:bg-rose-200',
-        'excel' => 'border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 focus-visible:ring-emerald-500 shadow-xs active:bg-emerald-200',
-        'edit' => 'border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 focus-visible:ring-emerald-500 shadow-xs active:bg-emerald-200',
+        'identity' => 'border border-brand-200 bg-white text-accent-700 hover:bg-accent-50 focus-visible:ring-accent-700',
+        'grades' => 'border border-brand-200 bg-white text-accent-700 hover:bg-accent-50 focus-visible:ring-accent-700',
+        'pdf' => 'border border-brand-200 bg-white text-accent-700 hover:bg-accent-50 focus-visible:ring-accent-700',
+        'excel' => 'border border-brand-200 bg-white text-accent-700 hover:bg-accent-50 focus-visible:ring-accent-700',
+        'edit' => 'border border-brand-200 bg-white text-accent-700 hover:bg-accent-50 focus-visible:ring-accent-700',
         'cancel' => 'border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 focus-visible:ring-rose-500 shadow-xs active:bg-rose-200',
     ];
 

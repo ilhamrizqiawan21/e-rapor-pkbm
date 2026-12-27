@@ -1,9 +1,75 @@
-<div class="mx-auto max-w-7xl space-y-6">
-    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"><div><p class="text-sm font-semibold uppercase tracking-[0.18em] text-accent-700">Dashboard Guru</p><h2 class="mt-2 text-3xl font-semibold tracking-tight text-slate-950">Ruang kerja penilaian</h2><p class="mt-2 max-w-2xl text-sm text-slate-600">Kelola input nilai, deskripsi capaian, dan rapor kelas yang menjadi tanggung jawab Anda.</p></div><div class="rounded-xl border border-slate-200 bg-white px-4 py-3 sm:text-right"><p class="text-xs text-slate-500">Periode aktif</p><p class="mt-1 text-sm font-semibold text-slate-900">{{ $period['label'] }}</p></div></div>
-    @if (! $hasPeriod)<div class="flex flex-col gap-4 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-amber-950 sm:flex-row sm:items-center sm:justify-between" role="status"><div><p class="font-semibold">Menunggu persiapan periode</p><p class="mt-1 text-sm text-amber-900">Admin perlu mengaktifkan periode dan menugaskan mata pelajaran sebelum Anda dapat mulai mengisi nilai.</p></div><x-button href="{{ route('admin.grade-entry.index') }}" variant="warning" size="sm">Cek input nilai</x-button></div>@endif
-    <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">@foreach ($stats as $stat)<x-card><p class="text-sm text-slate-500">{{ $stat['label'] }}</p><p class="mt-3 text-2xl font-semibold text-brand-900">{{ number_format($stat['value']) }}</p><p class="mt-1 text-xs text-slate-500">{{ $stat['detail'] }}</p></x-card>@endforeach</div>
-    <div class="grid gap-6 lg:grid-cols-[1.25fr_0.75fr]">
-        <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs"><div class="border-b border-slate-100 px-6 py-5"><h3 class="font-semibold text-slate-950">Progres input nilai per mapel</h3><p class="mt-1 text-sm text-slate-500">Nilai terisi dibanding peserta didik pada setiap penugasan.</p></div><div class="hidden overflow-x-auto md:block"><table class="min-w-[680px] divide-y divide-slate-200 text-sm"><thead class="bg-slate-50"><tr><x-table.th>Mapel</x-table.th><x-table.th>Kelas</x-table.th><x-table.th>Terisi</x-table.th><x-table.th>Progress</x-table.th></tr></thead><tbody class="divide-y divide-slate-100">@forelse ($assignments as $assignment)<tr><x-table.td><p class="font-semibold text-slate-900">{{ $assignment->subject?->name ?? '—' }}</p><p class="text-xs text-slate-500">KKM {{ $assignment->minimum_score }}</p></x-table.td><x-table.td>{{ $assignment->academicClass?->name ?? '—' }}</x-table.td><x-table.td>{{ $assignment->filled_count }} / {{ $assignment->student_count }}</x-table.td><x-table.td><div class="min-w-40"><div class="flex justify-between text-xs"><span>{{ $assignment->progress_percent }}%</span><a class="font-medium text-brand-700 hover:underline" href="{{ route('admin.grade-entry.index', ['academic_year_id' => $assignment->academicClass?->academic_year_id, 'semester_id' => $period['semester']?->getKey(), 'class_id' => $assignment->class_id, 'subject_id' => $assignment->subject_id]) }}">Buka input</a></div><div class="mt-2 h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-accent-500" style="width: {{ $assignment->progress_percent }}%"></div></div></div></x-table.td></tr>@empty<tr><td colspan="4" class="px-6 py-12 text-center text-sm text-slate-500">Belum ada penugasan mapel pada periode aktif.</td></tr>@endforelse</tbody></table></div><div class="space-y-3 p-4 md:hidden">@forelse ($assignments as $assignment)<article class="rounded-xl border border-slate-200 p-4" data-responsive-card><div class="flex items-start justify-between gap-3"><div><h4 class="font-semibold text-slate-900">{{ $assignment->subject?->name ?? '—' }}</h4><p class="mt-1 text-xs text-slate-500">{{ $assignment->academicClass?->name ?? 'Kelas belum ditentukan' }} · KKM {{ $assignment->minimum_score }}</p></div><span class="text-sm font-semibold text-accent-700">{{ $assignment->progress_percent }}%</span></div><div class="mt-3 h-2 rounded-full bg-slate-100"><div class="h-2 rounded-full bg-accent-500" style="width: {{ $assignment->progress_percent }}%"></div></div><div class="mt-3 flex items-center justify-between text-xs text-slate-500"><span>{{ $assignment->filled_count }} / {{ $assignment->student_count }} nilai terisi</span><a class="font-semibold text-brand-700" href="{{ route('admin.grade-entry.index', ['academic_year_id' => $assignment->academicClass?->academic_year_id, 'semester_id' => $period['semester']?->getKey(), 'class_id' => $assignment->class_id, 'subject_id' => $assignment->subject_id]) }}">Buka input</a></div></article>@empty<p class="px-2 py-8 text-center text-sm text-slate-500">Belum ada penugasan mapel pada periode aktif.</p>@endforelse</div></section>
-        <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs"><h3 class="font-semibold text-slate-950">Akses Guru</h3><p class="mt-1 text-sm text-slate-500">Shortcut untuk pekerjaan yang paling sering digunakan.</p><div class="mt-5 grid gap-3"><x-button href="{{ route($descriptionBankRoute) }}" variant="primary" class="justify-start">Buka bank deskripsi</x-button><x-button href="{{ route('admin.report-cards.index') }}" variant="secondary" class="justify-start">Lihat rapor saya</x-button></div><div class="mt-6 border-t border-slate-100 pt-5"><h4 class="text-sm font-semibold text-slate-900">Kelas wali</h4><div class="mt-3 space-y-3">@forelse ($homeroomClasses as $class)<div class="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2 text-sm"><span class="font-medium text-slate-800">{{ $class->name }}</span><span class="text-slate-500">{{ $class->student_count }} siswa</span></div>@empty<p class="text-sm text-slate-500">Belum ada kelas wali aktif.</p>@endforelse</div></div></section>
-    </div>
+@php
+    $remaining = fn ($assignment): int => max(0, $assignment->student_count - $assignment->filled_count);
+    $pending = $assignments->filter($remaining);
+@endphp
+
+<div class="space-y-8">
+    <header class="dashboard-heading">
+        <div>
+            <h1 class="dashboard-title">Penilaian saya</h1>
+            @if ($pending->isNotEmpty())
+                <p>{{ $pending->sum($remaining) }} nilai belum terisi di {{ $pending->pluck('class_id')->unique()->count() }} kelas.</p>
+            @elseif ($assignments->isNotEmpty())
+                <p>Semua nilai dari penugasan aktif sudah terisi.</p>
+            @elseif (! $hasPeriod)
+                <p role="status">Menunggu Admin mengaktifkan periode dan menugaskan mata pelajaran.</p>
+            @endif
+        </div>
+        <x-button href="{{ route($descriptionBankRoute) }}">Buka bank deskripsi</x-button>
+    </header>
+
+    <table class="register">
+        <caption class="sr-only">Progres input nilai per mapel</caption>
+        <thead>
+            <tr>
+                <th scope="col">Mata pelajaran</th>
+                <th scope="col" class="hidden md:table-cell">Kelas</th>
+                <th scope="col" class="hidden md:table-cell">KKM</th>
+                <th scope="col">Terisi</th>
+                <th scope="col">Sisa</th>
+                <th scope="col"><span class="sr-only md:not-sr-only">Tindakan</span></th>
+            </tr>
+        </thead>
+        <tbody>
+            @forelse ($assignments->sortByDesc($remaining) as $assignment)
+                <tr>
+                    <td class="font-semibold wrap-anywhere">
+                        {{ $assignment->subject?->name ?? '—' }}
+                        <span class="mt-1 block text-xs font-normal text-muted md:hidden">{{ $assignment->academicClass?->name }} · KKM {{ $assignment->minimum_score }}</span>
+                    </td>
+                    <td class="hidden md:table-cell">{{ $assignment->academicClass?->name }}</td>
+                    <td class="hidden md:table-cell">{{ $assignment->minimum_score }}</td>
+                    <td>{{ $assignment->filled_count }} / {{ $assignment->student_count }} <span class="hidden text-sm text-muted xl:inline">({{ $assignment->progress_percent }}%)</span></td>
+                    <td class="font-semibold {{ $remaining($assignment) ? 'text-amber-800' : 'text-accent-700' }}">{{ $remaining($assignment) }}</td>
+                    <td>
+                        <a href="{{ route('admin.grade-entry.index', ['academic_year_id' => $assignment->academicClass?->academic_year_id, 'semester_id' => $period['semester']?->getKey(), 'class_id' => $assignment->class_id, 'subject_id' => $assignment->subject_id]) }}"
+                            aria-label="Buka input {{ $assignment->subject?->name }} {{ $assignment->academicClass?->name }}">
+                            <span class="hidden md:inline">Buka input</span><span class="px-2 text-xl" aria-hidden="true">›</span>
+                        </a>
+                    </td>
+                </tr>
+            @empty
+                <tr><td colspan="6" class="text-muted">Belum ada penugasan mapel pada periode aktif. <a href="{{ route('admin.grade-entry.index') }}">Cek input nilai</a></td></tr>
+            @endforelse
+        </tbody>
+    </table>
+
+    <section>
+        <div class="dashboard-heading">
+            <h2 class="dashboard-section">Kelas wali</h2>
+            <a href="{{ route('admin.report-cards.index') }}" class="font-semibold text-accent-700 hover:underline">Lihat rapor saya ›</a>
+        </div>
+        <ul class="mt-4 space-y-2">
+            @forelse ($homeroomClasses as $class)
+                <li>{{ $class->name }}　/　{{ $class->student_count }} peserta didik</li>
+            @empty
+                <li class="text-sm text-muted">Belum ada kelas wali aktif.</li>
+            @endforelse
+        </ul>
+    </section>
+    <dl class="grid grid-cols-2 gap-5 border-t border-rule pt-5 md:grid-cols-4">
+        @foreach ($stats as $stat)
+            <div><dt class="text-sm text-muted">{{ $stat['label'] }}</dt><dd class="mt-1 text-xl font-semibold">{{ $stat['value'] }}</dd></div>
+        @endforeach
+    </dl>
 </div>

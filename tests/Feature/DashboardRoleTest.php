@@ -5,6 +5,8 @@ namespace Tests\Feature;
 use App\Enums\RoleCode;
 use App\Models\AcademicClass;
 use App\Models\AcademicYear;
+use App\Models\AttendanceSummary;
+use App\Models\AttitudeAssessment;
 use App\Models\Enrollment;
 use App\Models\Institution;
 use App\Models\Level;
@@ -90,10 +92,28 @@ class DashboardRoleTest extends TestCase
         $card = ReportCard::query()->create(['enrollment_id' => $enrollment->id, 'semester_id' => $semester->id, 'status' => 'IN_REVIEW']);
         ReportGrade::query()->create($this->gradeData($card, $assignment, 91));
 
+        for ($index = 1; $index <= 12; $index++) {
+            $completeEnrollment = $this->enrollment($institution, $class, 'LENGKAP-'.$index, 'Siswa Lengkap '.$index, $year);
+            $completeCard = ReportCard::query()->create([
+                'enrollment_id' => $completeEnrollment->id,
+                'semester_id' => $semester->id,
+                'status' => 'DRAFT',
+                'document_number' => 'RAPOR-'.$index,
+                'updated_at' => now()->addDay(),
+            ]);
+
+            ReportGrade::query()->create($this->gradeData($completeCard, $assignment, 91));
+            AttendanceSummary::query()->create(['report_card_id' => $completeCard->id, 'sick_days' => 0, 'leave_days' => 0, 'unexcused_days' => 0]);
+            foreach (['SPIRITUAL', 'SOCIAL'] as $type) {
+                AttitudeAssessment::query()->create(['report_card_id' => $completeCard->id, 'attitude_type' => $type, 'description' => 'Baik.']);
+            }
+        }
+
         $this->actingAs($kepsek)->get(route('dashboard.kepsek'))
             ->assertOk()
             ->assertSee('Dashboard Kepala PKBM')
             ->assertSee('Siswa Review')
+            ->assertDontSee('Siswa Lengkap')
             ->assertSee('Buka rapor')
             ->assertSee('Kesiapan per kelas')
             ->assertSee('Status penerbitan')

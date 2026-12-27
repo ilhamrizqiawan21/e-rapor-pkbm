@@ -37,7 +37,7 @@ class UiComponentsTest extends TestCase
         $button = $this->blade('<x-button variant="primary">Simpan Nilai</x-button>');
         $button->assertSee('Simpan Nilai');
         $button->assertSee('type="button"', false);
-        $button->assertSee('bg-brand-900', false);
+        $button->assertSee('bg-accent-700', false);
 
         $link = $this->blade('<x-button href="https://example.com" variant="secondary">Batal</x-button>');
         $link->assertSee('Batal');

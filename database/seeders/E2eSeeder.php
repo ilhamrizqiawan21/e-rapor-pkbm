@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Enums\RoleCode;
 use App\Enums\UserStatus;
 use App\Models\Institution;
 use App\Models\User;
@@ -16,6 +17,12 @@ class E2eSeeder extends Seeder
         $this->call(AcademicProgressionE2eSeeder::class);
 
         $institution = Institution::query()->firstOrFail();
+
+        $emptyInstitution = Institution::query()->create(['name' => 'PKBM Tanpa Periode']);
+        User::factory()->withRole(RoleCode::Admin)->create([
+            'institution_id' => $emptyInstitution->id,
+            'username' => 'admin-tanpa-periode',
+        ]);
 
         User::query()->updateOrCreate(
             ['username' => 'inactive'],

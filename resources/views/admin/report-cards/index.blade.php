@@ -22,43 +22,28 @@
             <div class="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800" role="status">{{ session('status') }}</div>
         @endif
 
-        <section class="grid grid-cols-2 gap-3 xl:grid-cols-4" aria-label="Ringkasan kelengkapan rapor">
-            <div class="rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-sm">
-                <p class="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Total hasil</p>
-                <p class="mt-2 text-2xl font-semibold text-slate-950">{{ $reportCards->total() }}</p>
-                <p class="mt-1 text-xs text-slate-500">Sesuai filter aktif</p>
-            </div>
-            <div class="rounded-2xl border border-amber-200 bg-amber-50/70 px-5 py-4 shadow-sm">
-                <p class="text-xs font-semibold uppercase tracking-[0.14em] text-amber-700">Perlu dilengkapi</p>
-                <p class="mt-2 text-2xl font-semibold text-amber-950">{{ $needsAttentionOnPage }}</p>
-                <p class="mt-1 text-xs text-amber-700">Pada halaman ini</p>
-            </div>
-            <div class="rounded-2xl border border-emerald-200 bg-emerald-50/70 px-5 py-4 shadow-sm">
-                <p class="text-xs font-semibold uppercase tracking-[0.14em] text-emerald-700">Siap dicetak</p>
-                <p class="mt-2 text-2xl font-semibold text-emerald-950">{{ $readyOnPage }}</p>
-                <p class="mt-1 text-xs text-emerald-700">Pada halaman ini</p>
-            </div>
-            <div class="rounded-2xl border border-slate-200 bg-slate-50 px-5 py-4 shadow-sm">
-                <p class="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Diarsipkan</p>
-                <p class="mt-2 text-2xl font-semibold text-slate-950">{{ $lockedOnPage }}</p>
-                <p class="mt-1 text-xs text-slate-500">Pada halaman ini</p>
-            </div>
+        <section class="flex flex-wrap items-baseline gap-x-7 gap-y-2 border-y border-rule py-4 text-sm font-semibold" aria-label="Ringkasan kelengkapan rapor">
+            <p>Total hasil {{ $reportCards->total() }}</p>
+            <span class="text-muted">Pada halaman ini</span>
+            <p class="text-amber-800"><span>Perlu dilengkapi</span> {{ $needsAttentionOnPage }}</p>
+            <p class="text-accent-700"><span>Siap dicetak</span> {{ $readyOnPage }}</p>
+            <p><span>Diarsipkan</span> {{ $lockedOnPage }}</p>
         </section>
 
-        <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5" aria-label="Filter rapor">
-            <form method="GET" action="{{ route('admin.report-cards.index') }}" class="grid gap-4 md:grid-cols-2 xl:grid-cols-[minmax(0,1.4fr)_14rem_14rem_14rem_auto_auto] xl:items-end">
-                <x-input name="search" label="Nama peserta didik" :value="$filters['search'] ?? ''" placeholder="Contoh: Ahmad Fauzan" autocomplete="off" />
+        <section class="py-1" aria-label="Filter rapor">
+            <form method="GET" action="{{ route('admin.report-cards.index') }}" class="grid gap-4 md:grid-cols-2 xl:grid-cols-[1.25fr_1fr_1.35fr_1fr_auto_auto] xl:items-end">
+                <x-input name="search" label="Nama peserta didik" :value="$filters['search'] ?? ''" placeholder="Cari nama" autocomplete="off" />
                 <x-select name="academic_year_id" label="Tahun pelajaran" :selected="$filters['academic_year_id'] ?? ''" :options="$academicYears->mapWithKeys(fn ($year) => [$year->id => $year->name])->all()" placeholder="Semua tahun" />
                 <x-select name="semester_id" label="Semester" :selected="$filters['semester_id'] ?? ''" :options="$semesters->mapWithKeys(fn ($semester) => [$semester->id => $semester->academicYear->name.' · '.$semester->name])->all()" placeholder="Semua semester" />
                 <x-select name="class_id" label="Kelas" :selected="$filters['class_id'] ?? ''" :options="$classes->mapWithKeys(fn ($class) => [$class->id => $class->name])->all()" placeholder="Semua kelas" />
-                <x-button type="submit" variant="secondary" icon="filter">Terapkan</x-button>
+                <x-button type="submit" variant="primary" icon="filter">Terapkan</x-button>
                 @if ($hasFilters)
                     <x-button href="{{ route('admin.report-cards.index') }}" variant="ghost" icon="x">Reset</x-button>
                 @endif
             </form>
         </section>
 
-        <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm" aria-labelledby="report-list-title">
+        <section class="overflow-hidden border-t-2 border-brand-900 bg-white" aria-labelledby="report-list-title">
             <div class="flex flex-col gap-2 border-b border-slate-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
                 <div>
                     <h2 id="report-list-title" class="text-lg font-semibold text-slate-950">Antrean kelengkapan rapor</h2>
@@ -68,7 +53,7 @@
             </div>
 
             <div class="hidden overflow-x-auto lg:block">
-                <table class="min-w-[1040px] divide-y divide-slate-200 text-sm">
+                <table class="w-full min-w-[1040px] divide-y divide-slate-200 text-sm">
                     <thead class="bg-slate-50">
                         <tr>
                             <x-table.th>Peserta didik</x-table.th>

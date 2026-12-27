@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
+    <p class="sr-only">Dashboard {{ $roleLabel }}</p>
     @if ($role === 'ADMIN')
         @include('dashboard.admin')
     @elseif ($role === 'GURU')

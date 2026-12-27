@@ -7,8 +7,7 @@
         <header class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div class="max-w-2xl">
                 <div class="mb-4"><x-breadcrumb current="Peserta didik" /></div>
-                <p class="text-xs font-bold uppercase tracking-[0.22em] text-accent-700">Data inti / peserta didik</p>
-                <h1 class="mt-3 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">Peserta didik</h1>
+                <h1 class="mt-3 font-serif text-3xl font-bold text-brand-900 sm:text-4xl">Peserta didik</h1>
                 <p class="mt-3 text-sm leading-6 text-slate-600">Kelola identitas, pantau penempatan periode aktif, dan pastikan data siap dipakai untuk rapor.</p>
             </div>
             @can('create', App\Models\Student::class)
@@ -26,25 +25,22 @@
             </div>
         @endif
 
-        <section aria-label="Ringkasan peserta didik" class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <section aria-label="Ringkasan peserta didik" class="grid grid-cols-2 gap-4 border-y border-rule py-4 xl:grid-cols-4">
             @foreach ([
-                ['label' => 'Total peserta didik', 'value' => $summary['total'], 'detail' => 'Semua status dalam institusi', 'tone' => 'brand'],
-                ['label' => 'Peserta didik aktif', 'value' => $summary['active'], 'detail' => 'Masih terdaftar sebagai aktif', 'tone' => 'success'],
-                ['label' => 'Belum ditempatkan', 'value' => $summary['unplaced'], 'detail' => $summary['unplaced'] === null ? 'Aktifkan tahun pelajaran dahulu' : 'Pada '.$activePeriodLabel, 'tone' => 'warning'],
-                ['label' => 'Status lain', 'value' => $summary['otherStatuses'], 'detail' => 'Nonaktif, lulus, atau pindah', 'tone' => 'neutral'],
+                ['label' => 'Total peserta didik', 'value' => $summary['total'], 'detail' => 'Semua status dalam institusi'],
+                ['label' => 'Peserta didik aktif', 'value' => $summary['active'], 'detail' => 'Masih terdaftar sebagai aktif'],
+                ['label' => 'Belum ditempatkan', 'value' => $summary['unplaced'], 'detail' => $summary['unplaced'] === null ? 'Aktifkan tahun pelajaran dahulu' : 'Pada '.$activePeriodLabel],
+                ['label' => 'Status lain', 'value' => $summary['otherStatuses'], 'detail' => 'Nonaktif, lulus, atau pindah'],
             ] as $stat)
-                <x-card>
-                    <div class="flex items-start justify-between gap-3">
-                        <p class="text-sm font-medium text-slate-600">{{ $stat['label'] }}</p>
-                        <span class="h-2.5 w-2.5 rounded-full {{ ['brand' => 'bg-brand-500', 'success' => 'bg-emerald-500', 'warning' => 'bg-amber-500', 'neutral' => 'bg-slate-400'][$stat['tone']] }}"></span>
-                    </div>
-                    <p class="mt-3 text-3xl font-semibold tracking-tight text-slate-950 tabular-nums">{{ $stat['value'] ?? '—' }}</p>
-                    <p class="mt-1 text-xs leading-5 text-slate-500">{{ $stat['detail'] }}</p>
-                </x-card>
+                <div>
+                    <p class="text-sm text-muted">{{ $stat['label'] }}</p>
+                    <p class="mt-1 text-xl font-semibold tabular-nums text-brand-900">{{ $stat['value'] ?? '—' }}</p>
+                    <p class="mt-1 text-xs text-muted">{{ $stat['detail'] }}</p>
+                </div>
             @endforeach
         </section>
 
-        <section class="rounded-2xl border border-slate-200 bg-white shadow-sm" aria-labelledby="student-directory-heading">
+        <section class="border-t-2 border-brand-900 bg-white" aria-labelledby="student-directory-heading">
             <div class="border-b border-slate-100 px-5 py-5 sm:px-6">
                 <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                     <div>
@@ -72,7 +68,7 @@
             <div class="hidden overflow-x-auto md:block">
                 <table class="min-w-full divide-y divide-slate-200 text-sm">
                     <caption class="sr-only">Daftar peserta didik</caption>
-                    <thead class="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    <thead class="bg-slate-50 text-left text-xs font-semibold text-muted">
                         <tr><x-table.th>Identitas</x-table.th><x-table.th>Peserta didik</x-table.th><x-table.th>Penempatan periode aktif</x-table.th><x-table.th>Kelengkapan</x-table.th><x-table.th>Status</x-table.th><x-table.th align="right">Aksi</x-table.th></tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100">

@@ -177,7 +177,7 @@ final class DashboardService
             'subjectProgress' => $hasPeriod ? $this->kepsekSubjectProgress($user, $period) : collect(),
             'decisionSummary' => $hasPeriod ? $this->kepsekDecisionSummary($user, $period) : $this->emptyDecisionSummary(),
             'recentAudit' => $this->recentAudit($user),
-            'reviewQueue' => $hasPeriod ? $this->reviewQueue($user, $period) : collect(),
+            'reviewQueue' => $hasPeriod && $statusCounts['waiting_review'] > 0 ? $this->reviewQueue($user, $period) : collect(),
         ];
     }
 
@@ -592,7 +592,15 @@ final class DashboardService
     /** @param array{academicYear: ?AcademicYear, semester: ?Semester, label: string} $period */
     private function reviewQueue(User $user, array $period): Collection
     {
-        return ReportCard::query()->with(['enrollment.student', 'enrollment.academicClass'])->whereHas('enrollment.academicClass.program', fn (Builder $query) => $query->where('institution_id', $user->institution_id))->whereHas('enrollment.academicClass', fn (Builder $query) => $query->where('academic_year_id', $period['academicYear']->getKey()))->where('semester_id', $period['semester']->getKey())->where('status', '!=', 'LOCKED')->latest('updated_at')->limit(12)->get();
+        return $this->reportCards($user, $period)
+            ->with(['enrollment.student', 'enrollment.academicClass.subjectAssignments', 'grades', 'semester.academicYear'])
+            ->where('report_cards.status', '!=', 'LOCKED')
+            ->latest('report_cards.updated_at')
+            ->orderByDesc('report_cards.id')
+            ->lazy()
+            ->reject(fn (ReportCard $card): bool => $this->completeness->summary($card)['complete'])
+            ->take(12)
+            ->collect();
     }
 
     /** @param array{academicYear: ?AcademicYear, semester: ?Semester, label: string} $period */

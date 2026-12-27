@@ -1,8 +1,8 @@
 import { expect, Page, test } from '@playwright/test';
 
-async function loginAsAdmin(page: Page): Promise<void> {
+async function loginAsAdmin(page: Page, username = 'admin'): Promise<void> {
     await page.goto('/login');
-    await page.getByLabel('Username atau email').fill('admin');
+    await page.getByLabel('Username atau email').fill(username);
     await page.getByLabel('Kata sandi').fill('password');
     await page.getByRole('button', { name: 'Masuk' }).click();
     await page.waitForURL(/\/dashboard\/admin$/);
@@ -56,6 +56,9 @@ test.describe('UI regressions', () => {
             await page.getByRole('button', { name: 'Buka menu navigasi' }).click();
         }
 
+        await navigation.getByRole('button', { name: 'Data inti' }).click();
+        await expect(navigation.getByRole('link', { name: 'Tahun pelajaran' })).toBeVisible();
+
         const expectedScrollTop = await navigation.evaluate((element) => {
             const maxScrollTop = element.scrollHeight - element.clientHeight;
             const scrollTop = Math.min(240, maxScrollTop);
@@ -94,8 +97,18 @@ test.describe('UI regressions', () => {
         await expect(textarea).toHaveAttribute('aria-describedby', /textarea-academic_notes-hint/);
     });
 
-    test('uses a mobile-first empty state on operational dashboards', async ({ page }) => {
+    test('opens a navigation group from the compact sidebar', async ({ page }) => {
+        test.skip(test.info().project.name === 'mobile-chrome', 'Sidebar ringkas hanya ada di desktop.');
         await loginAsAdmin(page);
+        await page.getByRole('button', { name: 'Ciutkan sidebar' }).click();
+        const sidebar = page.getByRole('complementary', { name: 'Sidebar ringkas' });
+        await expect(sidebar.getByRole('link', { name: 'Input nilai' })).toBeHidden();
+        await sidebar.getByTitle('Penilaian').click();
+        await expect(page.getByRole('complementary', { name: 'Sidebar utama' }).getByRole('link', { name: 'Input nilai' })).toBeVisible();
+    });
+
+    test('uses a mobile-first empty state on operational dashboards', async ({ page }) => {
+        await loginAsAdmin(page, 'admin-tanpa-periode');
 
         if (test.info().project.name === 'mobile-chrome') {
             await expect(page.locator('table:visible')).toHaveCount(0);

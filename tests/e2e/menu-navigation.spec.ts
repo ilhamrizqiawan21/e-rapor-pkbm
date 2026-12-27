@@ -89,7 +89,11 @@ async function assertNavigationToggles(page: Page): Promise<void> {
     const groupButton = navigation.getByRole('button', { name: 'Data inti' });
     const submenu = navigation.locator('a[title="Peserta didik"]');
 
+    await expect(groupButton).toHaveAttribute('aria-expanded', 'false');
+    await expect(submenu).toBeHidden();
+    await groupButton.click();
     await expect(groupButton).toHaveAttribute('aria-expanded', 'true');
+    await expect(submenu).toBeVisible();
     await groupButton.click();
     await expect(groupButton).toHaveAttribute('aria-expanded', 'false');
     await expect(submenu).toBeHidden();

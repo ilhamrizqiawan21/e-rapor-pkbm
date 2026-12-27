@@ -35,19 +35,19 @@ test.describe('13-14 leger and dashboard browser flows', () => {
 
     test('role dashboards render their monitoring surfaces', async ({ page }) => {
         await login(page, 'admin', '/dashboard/admin');
-        await expect(page.getByRole('heading', { name: 'Operasional PKBM dalam satu layar', exact: true })).toBeVisible();
+        await expect(page.getByRole('heading', { name: 'Tindak lanjut kelas', exact: true })).toBeVisible();
         await expect(page.getByText('Progres nilai per kelas', { exact: true })).toBeVisible();
 
         await page.locator('header').getByRole('button', { name: 'Buka menu akun' }).click();
         await page.getByRole('menuitem', { name: 'Keluar' }).click();
         await login(page, 'guru', '/dashboard/guru');
-        await expect(page.getByRole('heading', { name: 'Ruang kerja penilaian', exact: true })).toBeVisible();
+        await expect(page.getByRole('heading', { name: 'Penilaian saya', exact: true })).toBeVisible();
         await expect(page.getByText('Progres input nilai per mapel', { exact: true })).toBeVisible();
 
         await page.locator('header').getByRole('button', { name: 'Buka menu akun' }).click();
         await page.getByRole('menuitem', { name: 'Keluar' }).click();
         await login(page, 'kepsek', '/dashboard/kepsek');
-        await expect(page.getByRole('heading', { name: 'Pantau rapor peserta didik', exact: true })).toBeVisible();
+        await expect(page.getByRole('heading', { name: 'Kesiapan rapor', exact: true })).toBeVisible();
         await expect(page.getByText('Rapor yang perlu dipantau', { exact: true })).toBeVisible();
     });
 });

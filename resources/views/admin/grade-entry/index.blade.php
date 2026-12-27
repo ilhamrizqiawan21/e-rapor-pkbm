@@ -23,10 +23,9 @@
 
 @section('content')
     <div class="mx-auto max-w-[1500px] space-y-6" x-data="{ dirty: false }" @input="dirty = true" @grade-autosave-state.window="dirty = $event.detail.dirty" @beforeunload.window="if (dirty) $event.returnValue = 'Perubahan nilai belum disimpan.'" data-context-save-url="{{ route('admin.grade-entry.store-context') }}">
-        <x-page-header eyebrow="Penilaian" title="Input nilai" description="Pilih kelas dan mata pelajaran, lalu isi nilai peserta didik." />
+        <x-page-header title="Input nilai" />
 
-        <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-            <div class="mb-5"><h2 class="text-base font-semibold text-slate-950">Pilih penilaian</h2><p class="mt-1 text-sm text-slate-500">Tentukan periode, kelas, dan mata pelajaran yang akan diisi.</p></div>
+        <section class="border-y border-rule py-4" aria-label="Filter input nilai">
             <form method="GET" action="{{ route('admin.grade-entry.index') }}" class="grid gap-4 md:grid-cols-2 xl:grid-cols-5 xl:items-end">
                 <x-select name="academic_year_id" label="Tahun pelajaran" :selected="$academicYear?->id" :disabled="$academicYears->isEmpty()" required>
                     @foreach ($academicYears as $year)<option value="{{ $year->id }}" @selected($academicYear?->id === $year->id)>{{ $year->name }} · {{ $year->status->label() }}</option>@endforeach
@@ -63,9 +62,9 @@
                     <input type="hidden" name="{{ $name }}" value="{{ $value }}">
                 @endforeach
 
-                <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+                <div class="border-t-2 border-brand-900 pt-4">
                     <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-                        <div><p class="text-xs font-semibold uppercase tracking-widest text-accent-700">Penilaian terpilih</p><h2 class="mt-1 text-lg font-semibold text-slate-950">{{ $assignment->subject->name }}</h2><p class="mt-1 text-sm text-slate-600">{{ $academicClass->name }} · KKM {{ $assignment->minimum_score }} · {{ $assignment->teacher?->name ?? 'Guru belum ditentukan' }}</p></div>
+                        <div><h2 class="dashboard-section">{{ $assignment->subject->name }}</h2><p class="mt-1 text-sm text-slate-600">{{ $academicClass->name }} · KKM {{ $assignment->minimum_score }} · {{ $assignment->teacher?->name ?? 'Guru belum ditentukan' }}</p></div>
                         @if (auth()->user()->hasAnyRole(['ADMIN', 'GURU']))
                             <div class="flex flex-wrap justify-end gap-2">
                                 <x-button :href="route('admin.grade-entry.import.create', $filterParams + ['academic_year_id' => $academicYear->id, 'semester_id' => $semester->id, 'class_id' => $academicClass->id, 'subject_id' => $assignment->subject_id, 'subject_assignment_id' => $assignment->id])" variant="excel" icon="excel">Impor dari Excel</x-button>
@@ -75,7 +74,7 @@
                             </div>
                         @endif
                     </div>
-                    <div class="mt-5 rounded-xl border border-accent-100 bg-accent-50/60 p-4 sm:p-5">
+                    <div class="mt-5 border-t border-rule pt-4">
                         <label for="shared-material" class="block text-sm font-semibold text-slate-900">Materi / capaian pembelajaran</label>
                         <p class="mt-1 text-xs leading-5 text-slate-600">Isi satu kali. Materi ini digunakan untuk seluruh peserta didik pada mata pelajaran ini; sistem menyesuaikan kalimat berdasarkan predikat masing-masing.</p>
                         <div class="mt-3 flex flex-col gap-2 sm:flex-row">
@@ -85,7 +84,7 @@
                     </div>
                 </div>
 
-                <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                <section class="overflow-hidden border-t-2 border-brand-900 bg-white">
                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-5 py-4"><div><h2 class="text-base font-semibold text-slate-950">Daftar nilai</h2><p class="mt-1 text-xs text-slate-500">Isi nilai 0–100. Predikat dan deskripsi diperbarui otomatis.</p></div><span class="text-xs text-slate-500">{{ $students->total() }} peserta didik</span></div>
                     <div class="border-b border-slate-100 bg-slate-50 px-4 py-3 text-xs text-slate-600 md:hidden">Geser tabel ke kanan untuk melihat kolom deskripsi dan aksi.</div>
                     <div class="overflow-x-auto" role="region" tabindex="0" aria-label="Tabel input nilai peserta didik"><table class="min-w-[1100px] divide-y divide-slate-200 text-sm">

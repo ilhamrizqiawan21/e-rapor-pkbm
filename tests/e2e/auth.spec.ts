@@ -76,7 +76,7 @@ test.describe('02.05 authentication and authorization browser flows', () => {
         const response = await page.goto('/dashboard/admin');
 
         expect(response?.status()).toBe(200);
-        await expect(page.getByRole('heading', { name: 'Operasional PKBM dalam satu layar', exact: true })).toBeVisible();
+        await expect(page.getByRole('heading', { name: 'Tindak lanjut kelas', exact: true })).toBeVisible();
     });
 
     test('guru is forbidden from the Admin dashboard', async ({ page }) => {
